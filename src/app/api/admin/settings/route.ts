@@ -1,3 +1,4 @@
+import { authorized } from '@/src/lib/admin-session';
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
@@ -48,9 +49,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const password = request.headers.get("x-admin-password");
-
-  if (password !== process.env.ADMIN_PASSWORD) {
+  if (!authorized(request)) {
     return NextResponse.json({ error: "Unauthorized: Incorrect password" }, { status: 401 });
   }
 
@@ -62,16 +61,14 @@ export async function POST(request: Request) {
       try {
         const fullPath = path.join(process.cwd(), FILE_PATH);
         fs.writeFileSync(fullPath, JSON.stringify(settingsData, null, 2));
+        return NextResponse.json({ success: true, localOnly: true });
       } catch (err) {
-        console.error("Local write failed", err);
+        throw err;
       }
     }
 
     const githubToken = process.env.GITHUB_TOKEN;
     if (!githubToken) {
-      if (process.env.NODE_ENV === 'development') {
-        return NextResponse.json({ success: true, localOnly: true });
-      }
       throw new Error("GITHUB_TOKEN is missing.");
     }
 

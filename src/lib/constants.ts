@@ -137,8 +137,6 @@ export const experienceData: I_Experience[] = [
   },
 ];
 
-import projectsData from "@/src/data/projects.json";
 import settingsData from "@/src/data/settings.json";
 
-export const projects = projectsData;
 export const SITE_SETTINGS = settingsData;

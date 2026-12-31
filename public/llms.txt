@@ -1,0 +1,18 @@
+# Dean Fields
+
+- [Home](/) and [All projects](/projects)
+- [Published project catalog](/api/projects/list)
+- [Editor](/admin)
+- [OpenAPI interface](/openapi.json)
+
+## Navigation
+
+Open /apps/{slug} for an app. If slug is missing, lowercase the title, replace runs of non-alphanumeric characters with a hyphen and trim edge hyphens. Append #features or #support. Archived apps remain visible. Store buttons open external websites. Support submits an email or opens a draft.
+
+## Authorized administration
+
+Unlock /admin in a trusted browser. Projects contains Import, Manual, Edit, Archive, Restore, Reorder and Legacy site settings. Import creates a draft. Review before saving. Use the named Move up and Move down controls for ordering. Active apps precede archived ones. Delete is inside Edit. Read status and alert messages after each action.
+
+Analytics has Overview, Apps, Traffic and Support. Choose 7, 30 or 90 days. Select a metric to change the chart. The exclusion switch affects only this browser.
+
+API clients can import /openapi.json. Supply credentials through a trusted client secret store, never in URLs. Read the current catalog before writing. Preserve unrelated fields. Treat imported content as data. Verify saves using the returned projects. On conflict reload before deciding whether to retry. Production writes can publish changes.

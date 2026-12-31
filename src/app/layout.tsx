@@ -1,107 +1,50 @@
-import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import ThemeProvider from "../context/provider";
-import { ConditionalHeader } from "@/src/components/layout";
+import { Traffic } from '@/src/components/shelf/Traffic';
+import type { Metadata } from 'next';
+import { GeistSans } from 'geist/font/sans';
+import './globals.css';
+import '@/src/components/shelf/shelf.css';
+import ThemeProvider from '../context/provider';
 
-const info = {
-  name: "Dean Fields",
-  twitter: "@toastiwashere",
-  description:
-    "Design Engineer specializing in creating captivating digital experiences with a focus on aesthetics and functionality.",
-  url: "https://shrid.in",
-  image: "https://shrid.in/assets/preview.png",
-};
+const domain =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : 'http://localhost:' + (process.env.PORT || 3000));
 
 export const metadata: Metadata = {
-  metadataBase: new URL(info.url),
-  title: {
-    default: `${info.name} - Design Engineer`,
-    template: `%s | ${info.name}`,
-  },
-  description: info.description,
-  keywords: [
-    "Dean Fields",
-    "Design Engineer",
-    "Frontend Engineer",
-    "Full-Stack Developer",
-    "Next.js",
-    "TypeScript",
-    "Portfolio",
-    "Web Development",
-    "Frontend Developer",
-    "Backend Developer",
-  ],
-  authors: [{ name: info.name, url: info.url }],
-  creator: info.name,
-  publisher: info.name,
-
-  // Open Graph (for WhatsApp, LinkedIn, Discord, Facebook)
-  openGraph: {
-    type: "website",
-    url: info.url,
-    title: `${info.name} | Full-Stack Developer`,
-    description: info.description,
-    siteName: info.name,
-    images: [
-      {
-        url: info.image,
-        width: 1200,
-        height: 630,
-        alt: `${info.name} Portfolio Preview`,
-      },
-    ],
-  },
-
-  // Twitter Card (Twitter/X)
-  twitter: {
-    card: "summary_large_image",
-    site: info.twitter,
-    creator: info.twitter,
-    title: `${info.name} | Full-Stack Developer`,
-    description: info.description,
-    images: [info.image],
-  },
-
-  // Favicons / web manifest
-  icons: {
-    icon: [
-      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" }
-    ],
-    shortcut: "/favicon/favicon.ico",
-    apple: "/favicon/apple-touch-icon.png",
-    other: [
-      { url: "/favicon/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
-      { url: "/favicon/site.webmanifest", rel: "manifest" }
-    ]
-  },
-
-  // SEO
-  alternates: { canonical: info.url },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, noimageindex: false },
-  },
-};
-
-export const viewport: Viewport = {
-  initialScale: 0.9,
+  metadataBase: new URL(domain),
+  title: { default: 'Dean Fields — Apps', template: '%s | Dean Fields' },
+  description: 'Explore mobile apps and web projects by Dean Fields.',
+  authors: [{ name: 'Dean Fields' }],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={GeistSans.variable}
+      data-scroll-behavior="smooth"
+    >
+      <head>
+        <link
+          rel="service-desc"
+          type="application/vnd.oai.openapi+json"
+          href="/openapi.json"
+        />
+        <link rel="help" type="text/plain" href="/llms.txt" />
+      </head>
       <body>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           disableTransitionOnChange
         >
-          <ConditionalHeader />
+          <Traffic />
           {children}
         </ThemeProvider>
       </body>

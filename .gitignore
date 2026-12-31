@@ -48,3 +48,13 @@ next-env.d.ts
 !.env.sample
 
 .github
+# Public/ is excluded by some global macOS gitignores.
+!/public/
+!/public/shelf/
+!/public/shelf/*.webp
+/.codex-attachments/
+
+# Local traffic counters
+/.analytics/
+/scripts/agents/node_modules/
+/scripts/agents/local.config.json

@@ -1,0 +1,542 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dean Fields portfolio",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "admin": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "admin": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-admin-password"
+      }
+    }
+  },
+  "paths": {
+    "/api/projects/list": {
+      "get": {
+        "operationId": "list_projects",
+        "description": "Read current entries including archived projects. Without credentials returns the published snapshot.",
+        "summary": "List projects",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "organize_projects",
+        "description": "For archive or restore supply slug and archived only. For reorder supply order with all slugs active first and previous with the current active-first list of slug and archived pairs. Use false for missing archived.",
+        "summary": "Organize projects",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  },
+                  "order": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "previous": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "archived": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "archived"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/import": {
+      "post": {
+        "operationId": "import_project",
+        "description": "Preview a public app store, website or repository link. Does not save.",
+        "summary": "Import project",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/add": {
+      "post": {
+        "operationId": "save_project",
+        "description": "Create or replace a complete project. For edits merge into the latest entry and set originalTitle to its existing title. Keep slug stable. Mobile uses appStore and playStore, web uses link. HTTPS links only. Features are title and description pairs. Optional banner requires both base64Image and a new imageFilename. Save under 4.4 MB.",
+        "summary": "Save project",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "iconSrc": {
+                    "type": "string"
+                  },
+                  "imageSrc": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "appStore": {
+                    "type": "string"
+                  },
+                  "playStore": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  },
+                  "originalTitle": {
+                    "type": "string"
+                  },
+                  "base64Image": {
+                    "type": "string"
+                  },
+                  "imageFilename": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "mobile",
+                      "both",
+                      "web"
+                    ]
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  },
+                  "palette": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "headline": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "icon": {
+                    "type": "integer"
+                  },
+                  "screens": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "src": {
+                          "type": "string"
+                        },
+                        "alt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "src",
+                        "alt"
+                      ]
+                    }
+                  },
+                  "shelfIcon": {
+                    "type": "object",
+                    "properties": {
+                      "src": {
+                        "type": "string"
+                      },
+                      "cutout": {
+                        "type": "boolean"
+                      },
+                      "originalPalette": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "cutout"
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "description",
+                  "platform"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/delete": {
+      "post": {
+        "operationId": "delete_project",
+        "description": "Permanently remove the project by exact title. Archive instead if it should stay visible.",
+        "summary": "Delete project",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/icon": {
+      "post": {
+        "operationId": "preview_icon",
+        "description": "Supply upload as PNG, JPEG or WebP data URL up to 3 MB, or title, description and optional iconSrc for paid generation. Copy returned src and cutout into shelfIcon on save. Optionally use palette.",
+        "summary": "Preview icon",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "upload": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "iconSrc": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics": {
+      "get": {
+        "operationId": "get_analytics",
+        "description": "UTC daily counts keyed by event and slug or path. Prefixes include entry, view, click, out, apple, play, web, converted, device, source, sent, failed and draft. Sum across days for totals.",
+        "summary": "Get analytics",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                7,
+                30,
+                90
+              ],
+              "default": 30
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/settings": {
+      "get": {
+        "operationId": "read_settings",
+        "description": "Read legacy settings before modifying.",
+        "summary": "Read settings",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        }
+      },
+      "post": {
+        "operationId": "save_settings",
+        "description": "Replace the full legacy settings object. Preserve unrelated fields.",
+        "summary": "Save settings",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/support": {
+      "post": {
+        "operationId": "send_support",
+        "description": "Send a real support message if email delivery is configured. A 503 requires using the browser draft flow.",
+        "summary": "Send support",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Check status and error before retrying."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "General question",
+                      "Bug report",
+                      "Feature request",
+                      "Something else"
+                    ]
+                  }
+                },
+                "required": [
+                  "slug",
+                  "email",
+                  "topic",
+                  "message"
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  }
+}

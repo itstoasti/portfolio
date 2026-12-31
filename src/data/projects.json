@@ -1,80 +1,408 @@
 [
   {
-    "title": "MagicMockup",
-    "description": "Create stunning mockups and text-behind-image designs.",
-    "tech": [
-      "TypeScript",
-      "React",
-      "Next.js"
+    "title": "Fields",
+    "description": "Fields is your personal travel scrapbook, photo diary, and trip journal—a quiet, beautifully designed space to document your journeys, curate vacation photos, and preserve your favorite travel memories.",
+    "platform": "mobile",
+    "category": "Travel",
+    "appStore": "https://apps.apple.com/in/app/fields-travel-scrapbook/id6822884448",
+    "playStore": "https://play.google.com/store/apps/details?id=app.fields.journal&hl=en_US",
+    "iconSrc": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/ed/e0/9aede06c-cfcf-1252-524d-67477be8d267/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "slug": "fields",
+    "headline": [
+      "Fields",
+      "Travel Scrapbook"
     ],
-    "status": "Live",
-    "year": "2024",
-    "link": "https://magicmockup.xyz",
-    "code": "https://github.com/itstoasti/MagicMockupv2",
-    "imageSrc": "/projects/magicmockup.png"
+    "palette": [
+      "#ffecf1",
+      "#ffb4ce",
+      "#ab2c5b"
+    ],
+    "features": [
+      [
+        "Beautifully curate your travel memories",
+        "The Aesthetic Travel Scrapbook: Transform everyday travel photos into elegant, curated scrapbook pages with clean vintage aesthetics, warm paper tones, and minimalist layouts."
+      ],
+      [
+        "Perfect for every kind of travel & adventure:",
+        "Road Trips & Weekend Getaways: Document every scenic overlook, roadside stop, and coastal highway mile marker."
+      ],
+      [
+        "Why choose fields?",
+        "Traditional photo galleries get overwhelmed with thousands of random screenshots, receipts, and duplicate photos. Fields is an intentional sanctuary dedicated exclusively to your…"
+      ]
+    ],
+    "screens": [
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5d/b4/92/5db492a9-6f99-9953-50dd-fee7a3bb0a82/1-iPhone-6.7.png/320x480bb.jpg",
+        "alt": "Fields screenshot 1"
+      },
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d7/44/a3/d744a3b7-e273-df87-4ce6-58f4d17b4f0b/2-iPhone-6.7.png/320x480bb.jpg",
+        "alt": "Fields screenshot 2"
+      },
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/1d/f9/891df98b-5f76-6be5-fa93-bf5410a42bbc/3-iPhone-6.7.png/320x480bb.jpg",
+        "alt": "Fields screenshot 3"
+      }
+    ],
+    "archived": false,
+    "shelfIcon": {
+      "src": "/projects/fields-3d.webp",
+      "cutout": true,
+      "originalPalette": [
+        "#ffecf1",
+        "#ffb4ce",
+        "#ab2c5b"
+      ]
+    }
   },
   {
-    "title": "Yummy: Ai Recipes & Meal Planner",
-    "description": "AI-powered recipe app with personalized suggestions and chat.",
-    "tech": [
-      "Expo",
-      "React Native",
-      "TypeScript",
-      "OpenAI"
+    "title": "Spark",
+    "slug": "spark",
+    "category": "Relationships",
+    "platform": "mobile",
+    "palette": [
+      "#fff2cf",
+      "#ffb2ae",
+      "#bc373d"
     ],
-    "status": "Live",
+    "headline": [
+      "One little pet.",
+      "Two people."
+    ],
+    "description": "Raise a virtual pet with your partner. A few minutes together each day can become a little ritual, even from miles apart.",
+    "section": "A reason to check in",
+    "features": [
+      [
+        "A pet you share",
+        "You and your partner look after the same little character."
+      ],
+      [
+        "A moment for two",
+        "Take a quick break together between errands, classes or meetings."
+      ],
+      [
+        "Something to come back to",
+        "Keep raising your pet together, wherever each of you happens to be."
+      ]
+    ],
+    "icon": 1,
     "year": "2024",
-    "link": "#",
-    "code": "https://github.com/itstoasti/airecipe",
-    "imageSrc": "/projects/yummy-v2.png"
-  },
-  {
-    "title": "Spark: Couples and Relationships App",
-    "description": "Virtual pet app for couples to stay connected together.",
     "tech": [
       "Expo",
       "React Native",
       "Supabase",
       "JavaScript"
     ],
-    "status": "Live",
+    "imageSrc": "/projects/spark.jpg",
+    "archived": true
+  },
+  {
+    "title": "Focus Notes",
+    "slug": "focus-notes",
+    "category": "Productivity",
+    "platform": "mobile",
+    "palette": [
+      "#d9faff",
+      "#92caff",
+      "#145cb6"
+    ],
+    "headline": [
+      "Catch a thought.",
+      "Keep your focus."
+    ],
+    "description": "Turn a passing idea into a note, give it a few next steps and check them off as you go.",
+    "section": "A place to think and do",
+    "features": [
+      [
+        "Capture an idea",
+        "Write down a thought while it’s fresh. Come back to the details later."
+      ],
+      [
+        "Make a checklist",
+        "Break a bigger idea into smaller tasks you can tackle one at a time."
+      ],
+      [
+        "See what’s left",
+        "Check off finished tasks and pick up where you left off."
+      ]
+    ],
+    "icon": 2,
     "year": "2024",
-    "link": "#",
-    "code": "https://github.com/itstoasti/streakpets",
-    "imageSrc": "/projects/spark.jpg"
+    "tech": [
+      "TypeScript",
+      "React Native",
+      "Expo"
+    ],
+    "imageSrc": "/projects/focus-notes.jpg",
+    "archived": true
+  },
+  {
+    "title": "MagicMockup",
+    "slug": "magicmockup",
+    "category": "Design",
+    "platform": "web",
+    "palette": [
+      "#f6e6ff",
+      "#d3b3ff",
+      "#7432bd"
+    ],
+    "headline": [
+      "Your screenshot,",
+      "ready to share."
+    ],
+    "description": "Make a product mockup or tuck a headline behind the subject of a photo, right in your browser.",
+    "section": "Two ways to show your work",
+    "features": [
+      [
+        "Start with an image",
+        "Bring in a product screenshot or a favorite photo."
+      ],
+      [
+        "Show the product",
+        "Turn a plain screenshot into a mockup for a launch page or social post."
+      ],
+      [
+        "Play with depth",
+        "Place words behind a person or object so the subject stays in front."
+      ]
+    ],
+    "icon": 3,
+    "year": "2024",
+    "tech": [
+      "TypeScript",
+      "React",
+      "Next.js"
+    ],
+    "imageSrc": "/projects/magicmockup.png",
+    "archived": true
+  },
+  {
+    "title": "Yummy",
+    "slug": "yummy",
+    "category": "Food & Drink",
+    "platform": "mobile",
+    "palette": [
+      "#e4f8ff",
+      "#8bbaff",
+      "#195dba"
+    ],
+    "headline": [
+      "What’s for dinner?",
+      "Ask Yummy."
+    ],
+    "description": "Tell Yummy what sounds good, get recipe ideas and build a meal plan around the ones you like.",
+    "section": "Start with a craving",
+    "features": [
+      [
+        "Get suggestions",
+        "Find recipe ideas that match your tastes."
+      ],
+      [
+        "Talk it through",
+        "Ask follow-up questions in chat to refine your choices."
+      ],
+      [
+        "Make a plan",
+        "Choose your favorites and decide what to cook this week."
+      ]
+    ],
+    "icon": 4,
+    "year": "2024",
+    "tech": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "OpenAI"
+    ],
+    "imageSrc": "/projects/yummy-v2.png",
+    "archived": true
   },
   {
     "title": "KetoMate",
-    "description": "Keto diet tracking app with food database search.",
+    "slug": "ketomate",
+    "category": "Health & Fitness",
+    "platform": "mobile",
+    "palette": [
+      "#efffcf",
+      "#92e7c7",
+      "#007158"
+    ],
+    "headline": [
+      "Count carbs,",
+      "meal by meal."
+    ],
+    "description": "Look up foods and keep a running total of your daily carbs in one place.",
+    "section": "A closer look at your day",
+    "features": [
+      [
+        "Find a food",
+        "Search the food database for what’s on your plate."
+      ],
+      [
+        "Log a meal",
+        "Add the foods you eat to your daily record."
+      ],
+      [
+        "Check your totals",
+        "See how your carbs and other macros add up throughout the day."
+      ]
+    ],
+    "icon": 5,
+    "year": "2024",
     "tech": [
       "TypeScript",
       "Expo",
       "Supabase",
       "React Native"
     ],
-    "status": "Live",
-    "year": "2024",
-    "link": "#",
-    "code": "https://github.com/itstoasti/KetoMate",
-    "imageSrc": "/projects/ketomate-v2.jpg"
+    "imageSrc": "/projects/ketomate-v2.jpg",
+    "archived": true
   },
   {
-    "title": "Focus Notes",
-    "description": "Simple and elegant note-taking app for productivity.",
-    "tech": [
-      "TypeScript",
-      "React Native",
-      "Expo"
+    "title": "Tidal Drift",
+    "description": "A giant wave is right behind you. All you have is a paper boat.",
+    "platform": "mobile",
+    "category": "Games",
+    "appStore": "https://apps.apple.com/in/app/tidal-drift-paper-boat/id6852866224",
+    "iconSrc": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/ad/fa/5cadfa46-255c-6731-5d4c-fca20848dc9d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "slug": "tidal-drift",
+    "headline": [
+      "Tidal Drift",
+      "Paper Boat"
     ],
-    "status": "Live",
-    "year": "2024",
-    "link": "#",
-    "code": "https://github.com/itstoasti/Focus-Notes",
-    "imageSrc": "/projects/focus-notes.jpg"
+    "palette": [
+      "#ede5ff",
+      "#c3adff",
+      "#643db3"
+    ],
+    "features": [
+      [
+        "Fold and fly",
+        "Hold and drag to steer. Lift to fly. Touch to land. A short, playable tutorial has you sailing in under a minute."
+      ],
+      [
+        "Use the river",
+        "Skim the edge of a whirlpool and it slings you forward. Hold into a hairpin, then straighten up to shoot out of it. Let the wave get dangerously close and it can throw you into…"
+      ],
+      [
+        "Four lands, one run",
+        "Drift from pine forest to autumn maples, through a red rock canyon where boulders fall, and on to icy alpine rapids."
+      ]
+    ],
+    "screens": [
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/bf/3c/32bf3c76-326c-63d9-7c28-74d39b5de3f0/iphone-1-wave.jpg/320x480bb.jpg",
+        "alt": "Tidal Drift screenshot 1"
+      },
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/44/2a/19442aea-cbc2-5673-7bef-a702b93797db/iphone-2-fly.jpg/320x480bb.jpg",
+        "alt": "Tidal Drift screenshot 2"
+      },
+      {
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/17/d6/55/17d65526-d42d-1cc3-9ec4-49b769dfd4e0/iphone-3-lights.jpg/320x480bb.jpg",
+        "alt": "Tidal Drift screenshot 3"
+      }
+    ],
+    "archived": false,
+    "shelfIcon": {
+      "src": "/projects/tidal-drift-3d.webp",
+      "cutout": true,
+      "originalPalette": [
+        "#ede5ff",
+        "#c3adff",
+        "#643db3"
+      ]
+    }
+  },
+  {
+    "title": "Snap Recipes",
+    "slug": "snap-recipes",
+    "category": "Food & Drink",
+    "platform": "both",
+    "palette": [
+      "#fff0cf",
+      "#ffb580",
+      "#bd4311"
+    ],
+    "headline": [
+      "Save the recipe.",
+      "Make the meal."
+    ],
+    "description": "Turn a cooking video, a link or a photo into ingredients and steps you can follow in the kitchen.",
+    "playStore": "https://play.google.com/store/apps/details?id=com.deanfieldz.yummy",
+    "screens": [
+      {
+        "src": "/shelf/recipe-1.webp",
+        "alt": "Importing a recipe from a link or photo"
+      },
+      {
+        "src": "/shelf/recipe-0.webp",
+        "alt": "The Snap Recipes dashboard and saved recipes"
+      },
+      {
+        "src": "/shelf/recipe-5.webp",
+        "alt": "A shopping list built from a meal plan"
+      }
+    ],
+    "section": "From a saved post to dinner",
+    "features": [
+      [
+        "Save it once",
+        "Paste a link or snap a cookbook page. Snap Recipes pulls out the ingredients and instructions."
+      ],
+      [
+        "Plan the week",
+        "Pick meals from your cookbooks and combine their ingredients into one shopping list."
+      ],
+      [
+        "Cook at your pace",
+        "Adjust the servings and check off each step as you go."
+      ]
+    ],
+    "icon": 0,
+    "year": "2026",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "AI",
+      "Tailwind CSS",
+      "Gemini AI"
+    ],
+    "imageSrc": "/projects/1778713142897_snap_recipe_banner.png"
   },
   {
     "title": "Hemperial CBD",
-    "description": "E-commerce store for CBD products.",
+    "slug": "hemperial-cbd",
+    "category": "E-commerce",
+    "platform": "website",
+    "palette": [
+      "#fff7ce",
+      "#c1dcac",
+      "#3c6929"
+    ],
+    "headline": [
+      "A storefront for",
+      "Hemperial CBD."
+    ],
+    "description": "An online shop that brings the Hemperial product range, item details and checkout together.",
+    "section": "Inside the storefront",
+    "features": [
+      [
+        "Browse the range",
+        "Explore tinctures, salves and other products by category."
+      ],
+      [
+        "Compare products",
+        "Check the details of each item before adding it to the cart."
+      ],
+      [
+        "Check out",
+        "Review the order and complete payment with Stripe."
+      ]
+    ],
+    "icon": 6,
+    "year": "2025",
     "tech": [
       "React",
       "Stripe",
@@ -83,21 +411,16 @@
       "Tailwind CSS",
       "Vite"
     ],
-    "status": "Live",
-    "year": "2025",
-    "link": "https://hemperialcbd.com/",
-    "code": "#",
     "imageSrc": "/projects/hemperial.jpg",
-    "video": "/projects/video/grocery.mp4"
-  },
-  {
-    "title": "Snap recipes",
-    "description": "SnapRecipes is a premium mobile and web experience designed to help you save any recipe from across the web, social media, or physical cookbooks using state-of-the-art AI extraction. No life stories, no ads—just recipes.\n\n✨ Core Features\n🌐 Universal AI Recipe Extraction\nExtract clean, structured recipes from any URL or photo with a single tap.\n\nSocial Media Support: First-class support for Instagram Reels, TikTok, and Facebook videos.\nSmart Enrichment: Uses a multi-stage pipeline (Jina Reader + Gemini AI / GPT-4o) to bypass bot protections and extract high-fidelity data.\nAI Engine Selection: Choose between Gemini Flash or GPT-4o in settings for your preferred extraction logic.\nPersistent Media: Automatically caches ephemeral social media images to Supabase Storage, ensuring your recipe photos never expire or break.\n\n🥗 Calorie Counter & Nutrition Tracking\nThe all-in-one kitchen companion now tracks your nutrition automatically.\n\nIntegrated Food Log: Log your saved recipes or search a global database of foods to track your daily intake.\nMacro Breakdown: Clear, color-coded tracking for Protein, Carbs, and Fat (fully spelled out for clarity).\nPersonalized Health Profile: Set custom calorie and macro goals based on your weight, height, age, and activity level.\nUnit System Support: Full support for both Imperial (lbs, ft/in) and Metric (kg, cm) systems with a seamless toggle.\n\n📚 Cookbook Collections\nOrganize your kitchen into premium digital cookbooks.\n\nDedicated Detail Screens: Navigate into focused collection views with custom headers and back buttons—no more clunky filters.\nEasy Management: Add or remove recipes from collections with a single tap.\n\n🌍 Community Recipe Discovery\nExplore thousands of recipes shared by the SnapRecipes community.\n\nGlobal Search: Search the community feed for inspiration or specific dishes.\nOne-Tap Save: Find something you like? Save any community recipe directly to your personal library or specific cookbook instantly.\nAd-Free Browsing: A clean, lightning-fast experience across both the mobile app and snaprecipes.xyz.\n\n👨‍🍳 Interactive Cook Mode\nA dedicated, distraction-free interface for the kitchen.\n\nStep-by-Step Guidance: Check off steps as you go so you never lose your place.\nIngredient Checklist: Track what you've already added.\nDynamic Serving Scaling: Instantly multiply portions (2x, 3x, or half); the AI automatically recalculates all ingredient quantities in real-time.\nGlassmorphism UI: A premium, blur-heavy aesthetic that feels modern and high-end.\n🛒 Smart Shopping Lists & Meal Planning\nRecipe Integration: Add all ingredients from a recipe to your list with one tap.\nIntelligent Aggregation: Automatically merges similar items (e.g., \"1 cup flour\" + \"2 cups flour\" = \"3 cups flour\").\nWeekly Planner: Schedule recipes for Breakfast, Lunch, or Dinner and auto-generate shopping lists.",
-    "tech": ["Next.js", "TypeScript", "AI", "Tailwind CSS", "Gemini AI"],
-    "link": "https://www.SnapRecipes.xyz",
-    "code": "https://github.com/itstoasti/Snaprecipes",
-    "imageSrc": "/projects/1778713142897_snap_recipe_banner.png",
-    "year": "2026",
-    "status": "Live"
+    "iconSrc": "/projects/hemperial-original.png",
+    "shelfIcon": {
+      "src": "/projects/hemperial-3d.webp",
+      "cutout": true,
+      "originalPalette": [
+        "#fff7ce",
+        "#c1dcac",
+        "#3c6929"
+      ]
+    }
   }
 ]

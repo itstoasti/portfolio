@@ -1,143 +1,152 @@
-import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { NextResponse } from 'next/server';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { validateIcon } from '@/src/lib/icon-art';
+import { https, slugify } from '@/src/lib/project';
 
-const OWNER = "itstoasti";
-const REPO = "portfolio";
-const FILE_PATH = "src/data/projects.json";
+import {
+  authorized,
+  commit,
+  local,
+  openCatalog,
+} from '@/src/lib/project-store';
+
+async function saveArtwork(src: string, bytes: Buffer, title: string) {
+  const imagePath = 'public' + src;
+  if (local) {
+    await fs.mkdir(path.dirname(imagePath), { recursive: true });
+    await fs.writeFile(imagePath, bytes, { flag: 'wx' });
+  } else {
+    await commit(
+      imagePath,
+      bytes.toString('base64'),
+      'Add artwork for ' + title,
+    );
+  }
+}
 
 export async function POST(request: Request) {
-  const password = request.headers.get("x-admin-password");
-
-  if (password !== process.env.ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "Unauthorized: Incorrect password" }, { status: 401 });
-  }
+  if (!authorized(request))
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   try {
-    const { base64Image, imageFilename, ...projectData } = await request.json();
-
-    // Local development: Write to file system for immediate feedback
-    if (process.env.NODE_ENV === 'development') {
-      try {
-        const fullPath = path.join(process.cwd(), FILE_PATH);
-        const currentData = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-        
-        let finalProjectData = { ...projectData };
-        
-        if (base64Image && imageFilename) {
-          const publicDir = path.join(process.cwd(), "public/projects");
-          if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
-          
-          const imagePath = path.join(publicDir, imageFilename);
-          const base64Content = base64Image.split(",")[1] || base64Image;
-          fs.writeFileSync(imagePath, Buffer.from(base64Content, "base64"));
-          finalProjectData.imageSrc = `/projects/${imageFilename}`;
-        }
-
-        // Upsert: replace if title matches, otherwise append
-        const index = currentData.findIndex((p: any) => p.title === finalProjectData.title);
-        if (index > -1) {
-          currentData[index] = finalProjectData;
-        } else {
-          currentData.push(finalProjectData);
-        }
-        
-        fs.writeFileSync(fullPath, JSON.stringify(currentData, null, 2));
-      } catch (err) {
-        console.error("Local write failed", err);
-      }
+    const { base64Image, imageFilename, originalTitle, ...project } =
+      await request.json();
+    delete project.code;
+    delete project.status;
+    project.archived = project.archived === true;
+    if (
+      project.screens !== undefined &&
+      (!Array.isArray(project.screens) ||
+        project.screens.some(
+          (screen: { src: string; alt: string }) =>
+            typeof screen?.alt !== 'string' ||
+            typeof screen.src !== 'string' ||
+            (!/^\/(?!\/)/.test(screen.src) && !https(screen.src)),
+        ))
+    )
+      return NextResponse.json(
+        { error: 'Check the screenshot URLs.' },
+        { status: 400 },
+      );
+    project.title = project.title?.trim();
+    project.slug = slugify(project.slug || project.title || '');
+    if (!project.title || !project.slug || !project.description?.trim())
+      return NextResponse.json(
+        { error: 'Add a title, slug and description.' },
+        { status: 400 },
+      );
+    if (project.platform !== 'web') delete project.link;
+    if (!['mobile', 'both'].includes(project.platform)) {
+      delete project.playStore;
+      delete project.appStore;
     }
-
-    const githubToken = process.env.GITHUB_TOKEN;
-    if (!githubToken) {
-      if (process.env.NODE_ENV === 'development') {
-        return NextResponse.json({ success: true, localOnly: true });
-      }
-      throw new Error("GITHUB_TOKEN is missing on Vercel. Please add it to your environment variables.");
+    if (
+      (project.link && !https(project.link)) ||
+      (project.playStore && !https(project.playStore, 'play.google.com')) ||
+      (project.appStore && !https(project.appStore, 'apps.apple.com'))
+    ) {
+      return NextResponse.json(
+        { error: 'Check the HTTPS app or store address.' },
+        { status: 400 },
+      );
     }
-
-    // --- GitHub Commit Logic ---
-    
-    // 1. Upload image if provided
-    let finalProjectData = { ...projectData };
-    if (base64Image && imageFilename) {
-      const imagePath = `public/projects/${imageFilename}`;
-      const base64Content = base64Image.split(",")[1] || base64Image;
-
-      const imagePutRes = await fetch(
-        `https://api.github.com/repos/${OWNER}/${REPO}/contents/${imagePath}`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${githubToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: `Add/Update image: ${imageFilename}`,
-            content: base64Content,
-          }),
-        }
+    for (const src of [project.imageSrc, project.iconSrc]) {
+      if (src && !/^\/(?!\/)/.test(src) && !https(src))
+        return NextResponse.json(
+          { error: 'Use an image path starting with / or an HTTPS URL.' },
+          { status: 400 },
+        );
+    }
+    if (
+      base64Image &&
+      !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(png|jpg|jpeg|webp|avif|gif)$/i.test(
+        imageFilename,
+      )
+    )
+      return NextResponse.json(
+        { error: 'Use a PNG, JPEG, WebP, AVIF or GIF file.' },
+        { status: 400 },
       );
 
-      if (!imagePutRes.ok) {
-        const errText = await imagePutRes.text();
-        throw new Error(`Failed to upload image to GitHub: ${imagePutRes.status} - ${errText}`);
+    const { projects, save } = await openCatalog();
+    const index = projects.findIndex((p) => p.title === originalTitle);
+    if (originalTitle && index < 0)
+      return NextResponse.json(
+        { error: 'Project changed. Refresh before saving.' },
+        { status: 409 },
+      );
+    if (
+      projects.some(
+        (p, i) =>
+          i !== index &&
+          (p.title === project.title ||
+            slugify(p.slug || p.title) === project.slug),
+      )
+    )
+      return NextResponse.json(
+        { error: 'This title or page URL is already in use.' },
+        { status: 409 },
+      );
+
+    if (project.shelfIcon !== undefined) {
+      const src = project.shelfIcon?.src;
+      const previous = projects[index]?.shelfIcon;
+      if (previous && src === previous.src) {
+        project.shelfIcon = previous;
+      } else {
+        const bytes = await validateIcon(src).catch(() => null);
+        if (!bytes)
+          return NextResponse.json(
+            { error: 'Choose a valid icon preview.' },
+            { status: 400 },
+          );
+        project.shelfIcon = {
+          src: '/projects/icon-' + randomUUID() + '.webp',
+          cutout: project.shelfIcon.cutout === true,
+          originalPalette: project.shelfIcon.originalPalette,
+        };
+        await saveArtwork(project.shelfIcon.src, bytes, project.title);
       }
-      
-      finalProjectData.imageSrc = `/projects/${imageFilename}`;
     }
-
-    // 2. Get current projects.json file data
-    const getRes = await fetch(
-      `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`,
-      {
-        headers: { Authorization: `Bearer ${githubToken}` },
-        next: { revalidate: 0 }
-      }
-    );
-
-    if (!getRes.ok) {
-      const errText = await getRes.text();
-      throw new Error(`Failed to fetch current data from GitHub: ${getRes.status} - ${errText}`);
+    if (base64Image) {
+      const content = base64Image.split(',').pop();
+      project.imageSrc = '/projects/' + imageFilename;
+      await saveArtwork(
+        project.imageSrc,
+        Buffer.from(content, 'base64'),
+        project.title,
+      );
     }
-    const fileData = await getRes.json();
-    const currentProjects = JSON.parse(Buffer.from(fileData.content, "base64").toString());
-
-    // 3. Upsert project
-    const index = currentProjects.findIndex((p: any) => p.title === finalProjectData.title);
-    if (index > -1) {
-      currentProjects[index] = finalProjectData;
-    } else {
-      currentProjects.push(finalProjectData);
-    }
-    
-    const updatedContent = Buffer.from(JSON.stringify(currentProjects, null, 2)).toString("base64");
-
-    // 4. Commit back to GitHub
-    const putRes = await fetch(
-      `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`,
-      {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${githubToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: `Update projects: ${finalProjectData.title}`,
-          content: updatedContent,
-          sha: fileData.sha,
-        }),
-      }
-    );
-
-    if (!putRes.ok) {
-      const errText = await putRes.text();
-      throw new Error(`Failed to commit to GitHub: ${putRes.status} - ${errText}`);
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
+    if (index < 0) projects.push(project);
+    else projects[index] = project;
+    return await save('Update ' + project.title);
+  } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Could not save the project. Check the server log.' },
+      { status: 500 },
+    );
   }
 }
