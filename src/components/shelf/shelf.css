@@ -209,10 +209,11 @@
   padding-top: min(1.5%, 23px);
   font-family: 'Fredoka', var(--rounded);
   font-weight: 700;
-  font-size: min(10.3vw, 158px);
-  letter-spacing: 0;
+  font-size: min(11.4vw, 175px);
+  letter-spacing: 0.004em;
+  word-spacing: -0.07em;
   white-space: nowrap;
-  -webkit-text-stroke: 0.01em;
+  -webkit-text-stroke: 0.021em;
 }
 /* Anchor each side of the artwork to the viewport as the content stops growing. */
 #shelf .sky :is(h1, .clouds)::before,
@@ -789,7 +790,7 @@
     --cloud-y: 14%;
     --cloud-edge: #000, transparent 25%;
     aspect-ratio: 4.5;
-    font-size: 13.6vw;
+    font-size: 15.4vw;
   }
   #shelf .featured {
     grid-template-columns: 1fr 1fr;
