@@ -195,22 +195,50 @@
   );
 }
 #shelf .sky {
-  max-width: 1536px;
-  margin: auto;
   text-align: center;
 }
 #shelf .sky h1 {
+  --cloud-y: 12.2%;
+  --cloud-fade: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+  --cloud-edge: #000 14%, transparent 38%;
   width: 100%;
   aspect-ratio: 1536/229;
+  max-height: 229px;
   position: relative;
-  background: url(/shelf/shelf.webp) 50% 12.2%/100% auto;
-  mask-image: linear-gradient(transparent, #000 25%, #000 97%, transparent);
+  align-content: center;
+  padding-top: min(1.5%, 23px);
+  font-family: 'Fredoka', var(--rounded);
+  font-weight: 700;
+  font-size: min(10.3vw, 158px);
+  letter-spacing: 0;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.01em;
+}
+/* Anchor each side of the artwork to the viewport as the content stops growing. */
+#shelf .sky :is(h1, .clouds)::before,
+#shelf .sky :is(h1, .clouds)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: min(50%, 768px);
+  z-index: -1;
+  background: url(/shelf/shelf.webp) left var(--cloud-y) / 200% auto no-repeat;
+  mask-image: var(--cloud-fade), linear-gradient(to right, var(--cloud-edge));
+  mask-composite: intersect;
+}
+#shelf .sky :is(h1, .clouds)::before {
+  left: 0;
+}
+#shelf .sky :is(h1, .clouds)::after {
+  right: 0;
+  background-position-x: right;
+  mask-image: var(--cloud-fade), linear-gradient(to left, var(--cloud-edge));
 }
 #shelf .featured {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 93.5%;
-  margin: 1.7% auto 0;
+  width: min(93.5%, 1436px);
+  margin: min(1.7%, 26px) auto 0;
 }
 #shelf .tile {
   display: flex;
@@ -262,7 +290,7 @@
 #shelf .all {
   position: relative;
   width: fit-content;
-  margin: 3.7% auto 0;
+  margin: min(3.7%, 57px) auto 0;
   gap: 0.32em;
   font-weight: 650;
   letter-spacing: -0.025em;
@@ -271,14 +299,13 @@
   font-size: clamp(17px, 1.78vw, 27px);
 }
 #shelf .clouds {
-  background: url(/shelf/shelf.webp) center bottom/100% auto;
-  aspect-ratio: 1536/176;
+  --cloud-y: bottom;
+  --cloud-fade: linear-gradient(transparent, #000 26%, transparent);
+  --cloud-edge: #000, transparent 62%;
+  position: relative;
+  height: min(11.46vw, 176px);
   pointer-events: none;
-  margin-top: -5.35%;
-  mask-image:
-    linear-gradient(90deg, #000, transparent 31%, transparent 69%, #000),
-    linear-gradient(transparent, #000 26%, transparent);
-  mask-composite: intersect;
+  margin-top: max(-5.35%, -82px);
 }
 #shelf :is(#about, footer) {
   width: min(85%, 1100px);
@@ -759,8 +786,10 @@
     font-size: 22px;
   }
   #shelf .sky h1 {
-    width: 150%;
-    margin: 0 -25%;
+    --cloud-y: 14%;
+    --cloud-edge: #000, transparent 25%;
+    aspect-ratio: 4.5;
+    font-size: 13.6vw;
   }
   #shelf .featured {
     grid-template-columns: 1fr 1fr;
@@ -780,7 +809,10 @@
   #shelf .clouds {
     margin-top: -7%;
     height: 18vw;
-    background-size: 165% auto;
+  }
+  #shelf .sky .clouds::before,
+  #shelf .sky .clouds::after {
+    background-size: 330% auto;
   }
   #shelf #about {
     grid-template-columns: 1fr;

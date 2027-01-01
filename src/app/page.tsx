@@ -1,3 +1,4 @@
+import '@fontsource/fredoka/latin-700.css';
 import settings from '@/src/data/settings.json';
 import { publicProfiles } from '@/src/lib/socials';
 import Link from 'next/link';
@@ -11,7 +12,7 @@ export default function Home() {
     <Shell home>
       <section className="sky">
         <h1>
-          <span className="offscreen">I make apps.</span>
+          I make <span>stuff.</span>
         </h1>
         <AppTiles apps={catalog.slice(0, 4)} featured />
         <Link href="/projects" className="all">
