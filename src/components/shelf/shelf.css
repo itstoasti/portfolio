@@ -320,6 +320,11 @@
   transform: rotate(1deg);
   filter: drop-shadow(0 0 2px #fff);
 }
+@media (min-width: 761px) {
+  #shelf .sig {
+    bottom: -14%;
+  }
+}
 #shelf #about h2 {
   font-size: clamp(40px, 4.7vw, 76px);
 }
