@@ -59,7 +59,8 @@ export function Traffic() {
     }
     if (last.current !== path) {
       last.current = path;
-      if (!excluded()) record('view:' + path, visit());
+      if (!excluded() && !/^\/apps\/[^/]+\//.test(path))
+        record('view:' + path, visit());
     }
     let converted = false;
     function click(e: MouseEvent) {
@@ -69,7 +70,7 @@ export function Traffic() {
       const url = new URL(link.href);
       if (
         url.origin === location.origin &&
-        url.pathname.startsWith('/apps/') &&
+        /^\/apps\/[^/]+$/.test(url.pathname) &&
         url.pathname !== path
       )
         record('click:' + url.pathname.slice(6));

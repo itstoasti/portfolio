@@ -3,7 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { validateIcon } from '@/src/lib/icon-art';
-import { https, slugify } from '@/src/lib/project';
+import { kinds, validDocument } from '@/src/lib/legal';
+import { https, slugify, projectSlug } from '@/src/lib/project';
 
 import {
   authorized,
@@ -26,13 +27,79 @@ async function saveArtwork(src: string, bytes: Buffer, title: string) {
   }
 }
 
-export async function POST(request: Request) {
+export function PATCH(request: Request) {
+  return saveEntry(request, true);
+}
+export function POST(request: Request) {
+  return saveEntry(request, false);
+}
+async function saveEntry(request: Request, patch: boolean) {
   if (!authorized(request))
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   try {
-    const { base64Image, imageFilename, originalTitle, ...project } =
-      await request.json();
+    const body = await request.json();
+    const { projects, save } = await openCatalog();
+    const target = patch
+      ? projects.find((item) => projectSlug(item) === body.slug)
+      : undefined;
+    if (patch && !target)
+      return NextResponse.json({ error: 'Unknown project.' }, { status: 404 });
+    if (patch) {
+      const allowed = [
+        'description',
+        'headline',
+        'section',
+        'features',
+        'screens',
+        'imageSrc',
+        'appStore',
+        'playStore',
+        'link',
+        'privacy',
+        'terms',
+      ];
+      if (
+        !body.changes ||
+        !Object.keys(body.changes).length ||
+        Object.keys(body.changes).some((key) => !allowed.includes(key)) ||
+        Object.entries(body.changes).some(([key, value]) => {
+          if (key === 'privacy' || key === 'terms' || key === 'screens')
+            return false;
+          if (key === 'headline')
+            return (
+              !Array.isArray(value) ||
+              value.length > 2 ||
+              value.some((v) => typeof v !== 'string')
+            );
+          if (key === 'features')
+            return (
+              !Array.isArray(value) ||
+              value.some(
+                (v) =>
+                  !Array.isArray(v) ||
+                  v.length !== 2 ||
+                  v.some((t) => typeof t !== 'string'),
+              )
+            );
+          return typeof value !== 'string';
+        })
+      )
+        return NextResponse.json(
+          { error: 'Check the landing page changes.' },
+          { status: 400 },
+        );
+    }
+    const { base64Image, imageFilename, originalTitle, ...project } = patch
+      ? { ...target, ...body.changes, originalTitle: target?.title }
+      : body;
+    for (const key of kinds) {
+      if (project[key] != null && !validDocument(project[key]))
+        return NextResponse.json(
+          { error: 'Provide document text or an HTTPS link.' },
+          { status: 400 },
+        );
+    }
     delete project.code;
     delete project.status;
     project.archived = project.archived === true;
@@ -90,8 +157,11 @@ export async function POST(request: Request) {
         { status: 400 },
       );
 
-    const { projects, save } = await openCatalog();
     const index = projects.findIndex((p) => p.title === originalTitle);
+    for (const key of kinds) {
+      if (index >= 0 && !(key in project)) project[key] = projects[index][key];
+      if (project[key] == null) delete project[key];
+    }
     if (originalTitle && index < 0)
       return NextResponse.json(
         { error: 'Project changed. Refresh before saving.' },
@@ -110,6 +180,18 @@ export async function POST(request: Request) {
         { status: 409 },
       );
 
+    if (target) {
+      for (const key of Object.keys(body.changes)) {
+        if (key in project) Object.assign(target, { [key]: project[key] });
+        else if (key === 'terms' || key === 'privacy') delete target[key];
+        else
+          return NextResponse.json(
+            { error: 'Link does not match the app platform.' },
+            { status: 400 },
+          );
+      }
+      return save('Update landing page for ' + target.title);
+    }
     if (project.shelfIcon !== undefined) {
       const src = project.shelfIcon?.src;
       const previous = projects[index]?.shelfIcon;

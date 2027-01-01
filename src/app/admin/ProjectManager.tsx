@@ -29,6 +29,7 @@ import {
 import { Icon, colors } from '@/src/components/shelf/Icon';
 import { ArtworkMasks } from '@/src/components/shelf/Artwork';
 import { LegacySettings } from './LegacySettings';
+import { LegalFields } from './LegalFields';
 import { LandingFields } from './LandingFields';
 import { IconEditor } from './IconEditor';
 import { initializeAdminPreference } from '@/src/lib/traffic-preference';
@@ -323,6 +324,11 @@ export function ProjectManager({
               <form
                 className="panel edit"
                 aria-label="Project editor"
+                onInvalidCapture={(e) =>
+                  (e.target as HTMLElement)
+                    .closest('details')
+                    ?.setAttribute('open', '')
+                }
                 onSubmit={save}
               >
                 <div className="panel-head">
@@ -401,7 +407,7 @@ export function ProjectManager({
                   </label>
                   <details>
                     <summary>
-                      Page details and artwork <ChevronDown size={17} />
+                      Landing page and artwork <ChevronDown size={17} />
                     </summary>
                     <div className="more-fields">
                       <LandingFields project={draft} update={update} />
@@ -451,6 +457,7 @@ export function ProjectManager({
                       )}
                     </div>
                   </details>
+                  <LegalFields project={draft} update={update} />
                   <div className="panel-head">
                     {draft.originalTitle ? (
                       <button

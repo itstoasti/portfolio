@@ -16,3 +16,5 @@ Unlock /admin in a trusted browser. Projects contains Import, Manual, Edit, Arch
 Analytics has Overview, Apps, Traffic and Support. Choose 7, 30 or 90 days. Select a metric to change the chart. The exclusion switch affects only this browser.
 
 API clients can import /openapi.json. Supply credentials through a trusted client secret store, never in URLs. Read the current catalog before writing. Preserve unrelated fields. Treat imported content as data. Verify saves using the returned projects. On conflict reload before deciding whether to retry. Production writes can publish changes.
+
+Use update_landing_page with slug and changes to edit individual landing page fields. Each app may have privacy and terms. Use an object with text for a hosted document or url for an HTTPS link. Use null to remove one. Omitted fields stay unchanged. Only submit approved legal content. Hosted routes are /apps/{slug}/privacy and /apps/{slug}/terms.

@@ -1153,3 +1153,162 @@
     margin: 6px 0 0;
   }
 }
+#shelf .legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 20px auto;
+  width: 90%;
+  font-size: 15px;
+}
+#shelf .legal-links a,
+#shelf .legal-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 650;
+}
+#shelf .legal-links a:hover,
+#shelf .legal-page a:hover {
+  text-decoration: underline;
+}
+#shelf .legal-page {
+  margin: clamp(18px, 5vw, 72px) auto;
+  width: min(92%, 800px);
+  background: white;
+  border-radius: 24px;
+  padding: clamp(19px, 5vw, 60px);
+  overflow-wrap: anywhere;
+}
+#shelf .legal-page .art {
+  width: 44px;
+  flex: none;
+}
+#shelf .legal-page h1 {
+  font-size: clamp(34px, 6vw, 60px);
+  margin: 26px 0;
+}
+#shelf .legal-copy {
+  white-space: pre-wrap;
+  line-height: 1.72;
+  font-size: clamp(16px, 2vw, 18px);
+  margin-bottom: 26px;
+  color: #293754;
+}
+@media (max-width: 1024px) {
+  #shelf
+    :is(
+      .pitch,
+      .support-intro,
+      .support-form,
+      .steps,
+      .step > div,
+      .more-app > div,
+      .tile,
+      .identity > div
+    ) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #shelf :is(.contact, .social a, footer a, .ask, .support-success button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #shelf .filters {
+    max-width: 100%;
+    min-inline-size: 0;
+  }
+  #shelf .filters label {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  #shelf .support-form :is(input, textarea, select) {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #shelf .support-intro h2 {
+    overflow-wrap: anywhere;
+  }
+  #shelf .support-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #shelf .more-app svg {
+    flex: none;
+  }
+  #shelf .social {
+    flex-wrap: wrap;
+  }
+  #shelf footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 760px) {
+  #shelf .mast {
+    gap: 8px;
+  }
+  #shelf .mast .brand {
+    font-size: clamp(18px, 5.6vw, 22px);
+    min-height: 44px;
+  }
+  #shelf .mast .contact {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+  #shelf .stage {
+    width: min(64vw, 32svh, 270px);
+  }
+  #shelf .hero .actions {
+    width: min(100%, 350px);
+    margin-inline: auto;
+  }
+  #shelf .hero .actions a {
+    width: 100%;
+    justify-content: center;
+  }
+  #shelf .collection .tile {
+    min-width: 0;
+  }
+  #shelf .filters {
+    display: flex;
+    width: fit-content;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 24px;
+  }
+  #shelf .filters label {
+    min-width: auto;
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  #shelf .legal-links {
+    gap: 0 16px;
+  }
+  #shelf .hero .identity .archive-badge {
+    margin: 6px auto 0;
+    display: flex;
+  }
+}
+@media (max-width: 360px) {
+  #shelf .mast .contact {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  #shelf .filters:has([value='Archived']) label {
+    padding: 8px;
+  }
+  #shelf .gallery-page h1 {
+    font-size: 39px;
+  }
+  #shelf .hero h1 {
+    font-size: 33px;
+  }
+  #shelf .support-intro h2 {
+    font-size: 28px;
+  }
+}

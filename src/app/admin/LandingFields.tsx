@@ -8,21 +8,32 @@ function Field({
   value,
   onChange,
   placeholder,
+  rows,
 }: {
   label: string;
   value?: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  rows?: number;
 }) {
   return (
     <label className="block text-sm  space-y-1">
       <span>{label}</span>
-      <input
-        className={fieldStyle}
-        value={value ?? ''}
-        placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
-      />
+      {rows ? (
+        <textarea
+          className={fieldStyle}
+          rows={rows}
+          value={value ?? ''}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <input
+          className={fieldStyle}
+          value={value ?? ''}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
     </label>
   );
 }
@@ -113,17 +124,26 @@ export function LandingFields({ project, update }: Props) {
       {Array.from({ length: Math.max(3, features.length) }, (_, i) => (
         <div key={i} className="editor-grid">
           <Field
+            rows={2}
             label={'Feature ' + (i + 1)}
             value={features[i]?.[0]}
             onChange={(value) => editFeature(i, 0, value)}
           />
           <Field
-            label="What can someone do?"
+            rows={4}
+            label={'Feature ' + (i + 1) + ' description'}
             value={features[i]?.[1]}
             onChange={(value) => editFeature(i, 1, value)}
           />
         </div>
       ))}
+      <button
+        type="button"
+        className="manager-link"
+        onClick={() => editFeature(Math.max(3, features.length), 0, '')}
+      >
+        + Add feature
+      </button>
     </>
   );
 }

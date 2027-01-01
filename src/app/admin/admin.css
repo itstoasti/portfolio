@@ -845,3 +845,73 @@
 #shelf .browser-filter [aria-checked='true']:before {
   transform: translateX(20px);
 }
+#shelf .more-fields > div {
+  min-width: 0;
+}
+#shelf .more-fields label + label {
+  margin-top: 12px;
+}
+#shelf .more-fields .editor-grid label {
+  margin-top: 0;
+}
+#shelf .more-fields small {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #shelf .manager-body .panel-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #shelf .edit summary,
+  #shelf .manager-tabs button,
+  #shelf .periods button,
+  #shelf .report-tools nav button,
+  #shelf .report-table th button {
+    min-height: 44px;
+  }
+  #shelf .edit .swatches {
+    flex-wrap: wrap;
+  }
+  #shelf .manager-body .panel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #shelf .sort-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  #shelf .manager-body :is(.edit, .login, .more-fields) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #shelf .edit fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #shelf .browser-filter button {
+    position: relative;
+  }
+  #shelf .browser-filter button:after {
+    content: '';
+    position: absolute;
+    inset: -10px 0;
+  }
+}
+@media (max-width: 420px) {
+  #shelf .manager-body .panel {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  #shelf .manager-tabs button {
+    padding: 10px 12px;
+  }
+  #shelf .project-row {
+    gap: 8px;
+  }
+  #shelf .sort-row .art {
+    display: none;
+  }
+  #shelf .edit .panel-head .action {
+    padding: 12px;
+  }
+  #shelf .manager-body .review .mini-screens {
+    overflow: hidden;
+  }
+}

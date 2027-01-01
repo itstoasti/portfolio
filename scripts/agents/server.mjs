@@ -51,6 +51,7 @@ for (const [path, methods] of Object.entries(spec.paths)) {
         destructiveHint: [
           'delete_project',
           'save_project',
+          'update_landing_page',
           'save_settings',
           'organize_projects',
         ].includes(name),

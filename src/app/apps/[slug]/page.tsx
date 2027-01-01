@@ -1,3 +1,4 @@
+import { documents, kinds, validDocument } from '@/src/lib/legal';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -206,6 +207,26 @@ export default async function AppLanding(props: Props) {
           )}
         />
       </section>
+      {kinds.some((kind) => validDocument(app[kind])) && (
+        <nav
+          className="legal-links"
+          aria-label={app.title + ' legal documents'}
+        >
+          {kinds.map((kind) => {
+            const doc = app[kind];
+            if (!validDocument(doc)) return null;
+            return doc.url ? (
+              <a key={kind} href={doc.url}>
+                {documents[kind]} <ArrowUpRight size={15} />
+              </a>
+            ) : (
+              <Link key={kind} href={app.url + '/' + kind}>
+                {documents[kind]}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
       {next !== app && (
         <Link href={next.url} className="more-app" style={colors(next)}>
           <Icon app={next} />

@@ -75,3 +75,9 @@ Only the support server can increment sent or failed counters. Sent means Resend
 ## Agent access
 
 See [the agent setup guide](scripts/agents/README.md) for the browser guide, OpenAPI definition and local MCP server.
+
+## Landing pages and app documents
+
+In Admin, choose Projects, Edit, then Landing page and artwork. Edit feature pairs, headlines, banners and platform links. Empty feature pairs are omitted on save. In Privacy policy and terms of use, choose Hidden, Host on this site (public plain text), or Link to another site (HTTPS) independently for each document. Hidden removes saved content. Hosted pages use `/apps/{slug}/privacy` and `/apps/{slug}/terms`. Keep the slug stable when sharing those URLs.
+
+The authenticated MCP tool `update_landing_page` uses `PATCH /api/projects/add`. Send a slug and a changes object with only the fields you intend to edit. Arrays replace the previous array. Use `{"text":"…"}` or `{"url":"https://…"}` for privacy or terms and null to remove one. Published text is also in the public catalog. Production saves update GitHub and take effect after deployment.

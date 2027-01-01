@@ -1,5 +1,8 @@
+import type { LegalDocument } from './legal';
 export type Entry = {
   slug?: string;
+  privacy?: LegalDocument | null;
+  terms?: LegalDocument | null;
   archived?: boolean;
   title: string;
   description: string;
