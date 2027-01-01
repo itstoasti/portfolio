@@ -11,7 +11,9 @@ Open /apps/{slug} for an app. If slug is missing, lowercase the title, replace r
 
 ## Authorized administration
 
-Unlock /admin in a trusted browser. Projects contains Import, Manual, Edit, Archive, Restore, Reorder and Legacy site settings. Import creates a draft. Review before saving. Use the named Move up and Move down controls for ordering. Active apps precede archived ones. Delete is inside Edit. Read status and alert messages after each action.
+Unlock /admin in a trusted browser. Projects contains Import, Manual, Edit, Archive, Restore, Reorder and Social links and settings. Import creates a draft. Review before saving. Use the named Move up and Move down controls for ordering. Active apps precede archived ones. Delete is inside Edit. Read status and alert messages after each action.
+
+Social links require showSocialLinks enabled and visible set to true on each selected link. Email stays visible.
 
 Analytics has Overview, Apps, Traffic and Support. Choose 7, 30 or 90 days. Select a metric to change the chart. The exclusion switch affects only this browser.
 

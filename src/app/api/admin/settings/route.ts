@@ -7,14 +7,16 @@ const OWNER = "itstoasti";
 const REPO = "portfolio";
 const FILE_PATH = "src/data/settings.json";
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!authorized(request)) return NextResponse.json({error:'Unauthorized'}, {status:401});
+  const headers = { 'Cache-Control': 'private, no-store' };
   // In development, read from local file system for immediate feedback
   if (process.env.NODE_ENV === 'development') {
     try {
       const fullPath = path.join(process.cwd(), FILE_PATH);
       if (fs.existsSync(fullPath)) {
         const settings = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-        return NextResponse.json(settings);
+        return NextResponse.json(settings, { headers });
       }
     } catch (err) {
       console.error("Local fetch failed", err);
@@ -32,17 +34,12 @@ export async function GET() {
     );
 
     if (!getRes.ok) {
-        // Fallback to default if GitHub fetch fails
-        return NextResponse.json({ 
-          showUiLibrary: true, 
-          showSocialLinks: true,
-          socialLinks: [] 
-        });
+      return NextResponse.json({error:'Unable to load settings.'}, {status:502});
     }
 
     const fileData = await getRes.json();
     const settings = JSON.parse(Buffer.from(fileData.content, "base64").toString());
-    return NextResponse.json(settings);
+    return NextResponse.json(settings, { headers });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

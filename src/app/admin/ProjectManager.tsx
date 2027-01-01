@@ -650,7 +650,7 @@ export function ProjectManager({
                   aria-expanded={settings}
                   onClick={() => setSettings(!settings)}
                 >
-                  Legacy site settings <ChevronDown size={14} />
+                  Social links and settings <ChevronDown size={14} />
                 </button>
                 {settings && <LegacySettings />}
               </>

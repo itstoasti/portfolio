@@ -337,6 +337,8 @@
   margin-top: 0.8em;
 }
 #shelf .social {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   gap: 1.45em;
   margin-top: 1.3em;
   font-size: clamp(16px, 1.4vw, 21px);

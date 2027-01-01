@@ -1,3 +1,5 @@
+import settings from '@/src/data/settings.json';
+import { publicProfiles } from '@/src/lib/socials';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
@@ -42,7 +44,11 @@ export default function Home() {
             I&apos;m none of these things. I like building stuff online though.
           </p>
           <div className="social">
-            <a href="https://x.com/toastiwashere">X ↗</a>
+            {publicProfiles(settings).map((link) => (
+              <a key={link.id} href={link.url}>
+                {link.platform === 'Twitter/X' ? 'X' : link.platform} ↗
+              </a>
+            ))}
             <a href={'mailto:' + contact}>Email ↗</a>
           </div>
         </div>

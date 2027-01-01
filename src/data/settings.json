@@ -1,24 +1,27 @@
 {
   "showUiLibrary": true,
-  "showSocialLinks": true,
+  "showSocialLinks": false,
   "socialLinks": [
     {
       "id": "twitter",
       "platform": "Twitter/X",
       "url": "https://x.com/toastiwashere",
-      "icon": "FaXTwitter"
+      "icon": "FaXTwitter",
+      "visible": true
     },
     {
       "id": "github",
       "platform": "GitHub",
       "url": "https://github.com/itstoasti",
-      "icon": "FaGithub"
+      "icon": "FaGithub",
+      "visible": false
     },
     {
       "id": "resume",
       "platform": "Resume",
       "url": "/resume.pdf",
-      "icon": "FaPaperclip"
+      "icon": "FaPaperclip",
+      "visible": false
     }
   ]
 }

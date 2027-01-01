@@ -915,3 +915,13 @@
     overflow: hidden;
   }
 }
+#shelf .social-settings .archive-check {
+  min-height: 44px;
+}
+#shelf .social-settings fieldset {
+  margin-bottom: 18px;
+  border: 0;
+}
+#shelf .social-settings fieldset:disabled {
+  opacity: 0.65;
+}
